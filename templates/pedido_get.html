@@ -13,6 +13,16 @@
             <a href="{{ url_for('pedido.add') }}" class="btn btn-primary">Novo pedido</a>
         </div>
 
+        <form method="GET" class="mb-4 flex flex-col max-w-100 gap-2" action="{{ url_for('pedido.get') }}">
+            <label for="usuario">Digite o ID de um usuário</label>
+            <input type="number" name="usuario_id" id="usuario_id" min="1" 
+            value="{{ usuario_id if usuario_id is not none else '' }}" placeholder="Digite o ID de usuário (E: 1)" class="input input-bordered w-full">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            {% if usuario_id is not none %}
+                <a href="{{ url_for('pedido.get') }}" class="btn">Limpar filtro</a>
+            {% endif %}
+        </form>
+
         <div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100 shadow-sm">
             <table class="table">
                 <thead>
@@ -55,7 +65,13 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="py-10 text-center text-base-content/60">Nenhum pedido cadastrado.</td>
+                        <td colspan="4" class="py-10 text-center text-base-content/60">
+                            {% if usuario_id is not none %}
+                                Nenhum pedido encontrado para o usuário de ID {{ usuario_id }}.
+                            {% else %}
+                                Nenhum pedido cadastrado.
+                            {% endif %}
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>

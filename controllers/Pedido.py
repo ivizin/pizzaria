@@ -9,8 +9,18 @@ bp_pedido = Blueprint("pedido", __name__, template_folder="templates")
 
 @bp_pedido.route("/get")
 def get():
-    pedidos = Pedido.query.all()
-    return render_template("pedido_get.html", pedidos=pedidos)
+    usuario_id = request.args.get("usuario_id", type=int)
+
+    if usuario_id is not None:
+        pedidos = Pedido.query.filter_by(usuario_id=usuario_id).all()
+    else:
+        pedidos = Pedido.query.all()
+
+    return render_template(
+        "pedido_get.html",
+        pedidos=pedidos,
+        usuario_id=usuario_id,
+    )
 
 
 @bp_pedido.route("/add", methods=["GET", "POST"])

@@ -46,6 +46,7 @@ def add():
 	
 	db.session.add(pizza)
 	db.session.commit()
+	flash('Pizza cadastrada com sucesso!', 'success')
 	return redirect(url_for('.get'))
 
 @bp_pizza.route('/update/<int:id>', methods=['GET', 'POST'])
